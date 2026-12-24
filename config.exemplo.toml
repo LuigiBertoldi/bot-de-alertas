@@ -1,0 +1,17 @@
+# Copie para config.toml e troque pelas suas regras.
+intervalo_seg = 60
+
+[[regra]]
+nome = "Calor em Blumenau"
+url = "https://api.open-meteo.com/v1/forecast?latitude=-26.92&longitude=-49.07&current=temperature_2m,wind_speed_10m"
+campo = "current.temperature_2m"
+comparar = ">="
+limite = 33
+lembrar_min = 120
+
+[[regra]]
+nome = "Vento forte em Blumenau"
+url = "https://api.open-meteo.com/v1/forecast?latitude=-26.92&longitude=-49.07&current=temperature_2m,wind_speed_10m"
+campo = "current.wind_speed_10m"
+comparar = ">"
+limite = 50
