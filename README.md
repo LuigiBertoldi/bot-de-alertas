@@ -19,6 +19,20 @@ comparar = ">="
 limite = 33
 ```
 
+## Como funciona
+
+```mermaid
+flowchart LR
+  R["Regras<br>config.toml"] --> B["Bot"]
+  P["APIs"] -->|a cada intervalo| B
+  B --> D{"Passou do limite?"}
+  D -->|começou| M["Avisa"]
+  D -->|continua| L["Lembra depois de 60 min"]
+  D -->|voltou ao normal| N["Avisa que normalizou"]
+  M & L & N --> G["Telegram"]
+  G -->|"/status ou pergunta"| B
+```
+
 ## Decisões
 
 | Decisão | Motivo |
